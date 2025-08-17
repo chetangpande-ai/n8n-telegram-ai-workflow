@@ -1,0 +1,117 @@
+{
+  "name": "Telebram AI n8n workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -288,
+        -16
+      ],
+      "id": "5c343889-c9e5-44f6-a4d1-98dc78b758f1",
+      "name": "Telegram Trigger",
+      "webhookId": "745445b6-370a-4cd7-91d2-1298ca7c893a",
+      "credentials": {
+        "telegramApi": {
+          "id": "vme0JJEuoROhimv5",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.message.content }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        272,
+        -16
+      ],
+      "id": "912c49cc-9916-48fd-bcd5-c3d7a636b180",
+      "name": "Send a text message",
+      "webhookId": "d905e53f-d815-417c-a2b4-91fdaa1f4f04",
+      "credentials": {
+        "telegramApi": {
+          "id": "mmaNvaxuU2jy4BES",
+          "name": "Telegram account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-4.1-mini"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=you are a bot , respond to query \n{{ $json.message.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -80,
+        -16
+      ],
+      "id": "b5f7d34e-ed18-4026-bc02-e09d486f1d47",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "w79GeDd37R1mqSqT",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0b957f0-b3cb-4ac5-a22a-ca4b645e3fa9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4e0f9aee67b81418cc06aebe5d342ed17c7fe7d6f5bb252201d7415dde1bad16"
+  },
+  "id": "2oxsK41Mxm9Ng08j",
+  "tags": []
+}
